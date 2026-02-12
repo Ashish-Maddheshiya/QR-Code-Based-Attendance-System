@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Attendance System</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- QR Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+    <h1>QR Code Attendance System</h1>
+
+    <div class="container">
+
+        <!-- Generate QR Section -->
+        <div class="section">
+            <h2>Generate QR</h2>
+            <input id="studentName" type="text" placeholder="Enter Student Name">
+            <input id="rollNumber" type="text" placeholder="Enter Roll No">
+            <button onclick="generateQR()">Generate QR</button>
+
+            <div id="qrcode"></div>
+        </div>
+
+        <!-- Scan QR Section -->
+        <div class="section">
+            <h2>Scan QR</h2>
+
+            <button onclick="startCamera()">📷 Start Camera</button>
+            <div id="reader" style="width:250px; margin:auto; margin-top:10px;"></div>
+
+            +
+            <p><b>Or Upload Image:</b></p>
+            <input type="file" id="qrImage" accept="image/*" onchange="scanImageQR()">
+        </div>
+
+    </div>
+
+    <!-- Attendance Table -->
+    <div class="attendance-section">
+        <h2>Attendance Records</h2>
+        <table id="attendanceTable">
+            <tr>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Time</th>
+            </tr>
+        </table>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
